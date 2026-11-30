@@ -700,7 +700,8 @@ var b = new Image(); b.src = 'http://skyservice.pha.jhu.edu/DR9/ImgCutout/getjpe
 <!-- insert this snippet where you want Aladin Lite viewer to appear and after the loading of jQuery -->
 <div id="aladin-lite-div" style="width:300px;height:300px;"></div>
 <!-- <script type="text/javascript" src="http://aladin.u-strasbg.fr/AladinLite/api/v2/latest/aladin.min.js" charset="utf-8"></script> -->
-<script type="text/javascript" src="{{ STATIC_URL }}js/aladin.js" charset="utf-8"></script>
+{# 2026-11-30 KWS/Claude Include the correct version of Aladin based on whether or not CDS is available #}
+<script type="text/javascript" src="{{ STATIC_URL }}js/{% if ALADIN_NO_CDS %}aladin_v2_no_cds.js{% else %}aladin_v2_full_cds.js{% endif %}" charset="utf-8"></script>
 <script type="text/javascript">
     var imagesurvey = {% if avg_coords.dec > -30.0 %}"P/PanSTARRS/DR1/color-z-zg-g"{% else %}"P/DSS2/color"{% endif %};
     var aladin = A.aladin('#aladin-lite-div', {survey: imagesurvey, fov:0.02, target: "{{ avg_coords.ra_sex }} {{ avg_coords.dec_sex }}"});

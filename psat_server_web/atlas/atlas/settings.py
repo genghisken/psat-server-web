@@ -160,6 +160,9 @@ PANSTARRS_TOKENS = [s for s in os.environ.get('DJANGO_PANSTARRS_TOKENS', '').spl
 
 DUSTMAP_LOCATION = os.environ.get('DJANGO_DUSTMAP_LOCATION')
 
+# 2026-11-30 KWS/Claude Get the Aladin No CDS setting. If not present assume CDS.
+ALADIN_NO_CDS = os.environ.get('DJANGO_ALADIN_NO_CDS') in ('true', '1', 't', 'True', 'TRUE', 'T')
+
 # 2024-02-21 KWS Added new Virtual Research Assistant settings.
 VRA_ADD_ROW = True
 VRA_DEBUG = False
@@ -210,6 +213,8 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.template.context_processors.static",
                 "django.template.context_processors.request",
+                # 2026-11-30 KWS/Claude New way to include new settings for non CDS Aladin mirrors.
+                "atlas.context_processors.aladin",
             ],
         },
     },

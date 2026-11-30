@@ -1,1 +1,0 @@
-../../../atlas/site_media/js/aladin_display_vo.js

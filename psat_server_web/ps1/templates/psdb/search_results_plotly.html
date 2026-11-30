@@ -390,7 +390,8 @@ jslimitsglobal["#flot-lightcurve{{row.id}}"] = jslclimits;
     <div class="row">
     <div class="col-lg-3 col-md-12 col-sm-12">
       <div id="aladin-lite-div{{row.id}}" style="width:150px;height:150px;"></div>
-      <script type="text/javascript" src="{{ STATIC_URL }}js/aladin.js" charset="utf-8"></script>
+      {# 2026-11-30 KWS/Claude Include the v2 AladinLite version depending on whether or not the full CDS is available. #}
+      <script type="text/javascript" src="{{ STATIC_URL }}js/{% if ALADIN_NO_CDS %}aladin_v2_no_cds.js{% else %}aladin_v2_full_cds.js{% endif %}" charset="utf-8"></script>
       <script type="text/javascript">
           var imagesurvey = {% if row.dec_avg > -30.0 or row.dec > -30.0 %}"P/PanSTARRS/DR1/color-i-r-g"{% else %}"P/DSS2/color"{% endif %};
           var aladin = A.aladin('#aladin-lite-div{{row.id}}', {survey: imagesurvey, fov:0.021, target: "{{ row.ra_sex }} {{ row.dec_sex }}", showFrame: false, showLayersControl: false, showGotoControl: false, showZoomControl: false});
