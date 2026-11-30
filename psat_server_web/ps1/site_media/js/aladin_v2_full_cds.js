@@ -1,0 +1,1 @@
+../../../atlas/site_media/js/aladin_v2_full_cds.js

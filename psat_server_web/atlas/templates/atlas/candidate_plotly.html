@@ -822,7 +822,8 @@ jsaladinglobal['#aladin-lite-div'].sherlock.push({
 
           <script type="text/javascript" src="{{ STATIC_URL }}js/aladin3.js" charset="utf-8"></script>
           <script language="javascript" type="text/javascript">var aladindivname = "#aladin-lite-div";</script>
-          <script src="{{ STATIC_URL }}js/aladin_display_vo.js"></script>
+          {# 2026-11-30 KWS/Claude Include the correct version of Aladin based on whether or not CDS is available #}
+          <script src="{{ STATIC_URL }}js/{% if ALADIN_NO_CDS %}aladin_display_vo_no_cds.js{% else %}aladin_display_vo_full_cds.js{% endif %}"></script>
 
         </div>
 

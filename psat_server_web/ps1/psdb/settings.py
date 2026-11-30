@@ -124,6 +124,9 @@ PANSTARRS_TOKENS = [s for s in os.environ.get('DJANGO_PANSTARRS_TOKENS', '').spl
 
 DISPLAY_AGNS = os.environ.get('DJANGO_DISPLAY_AGNS') in ('true', '1', 't', 'True', 'TRUE', 'T')
 
+# 2026-11-30 KWS/Claude New setting for non-CDS version of Aladin image data.
+ALADIN_NO_CDS = os.environ.get('DJANGO_ALADIN_NO_CDS') in ('true', '1', 't', 'True', 'TRUE', 'T')
+
 # 2021-05-06 KWS New settings means that if we edit a static file we MUST rerun the collectstatic
 #                code to deploy the modified file.
 
@@ -170,6 +173,8 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.template.context_processors.static",
                 "django.template.context_processors.request",
+                # 2026-11-30 KWS/Claude Newly added processor for Aladin and CDS / no CDS.
+                "psdb.context_processors.aladin",
             ],
         },
     },

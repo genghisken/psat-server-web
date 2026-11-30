@@ -25,6 +25,7 @@
 # export WSGI_PREFIX=''
 #
 # export DJANGO_DUSTMAP_LOCATION=''
+# export DJANGO_ALADIN_NO_CDS=''
 #
 # export DJANGO_NAMESERVER_API_URL=''
 # export DJANGO_NAMESERVER_TOKEN=''
