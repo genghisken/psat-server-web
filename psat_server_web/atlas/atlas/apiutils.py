@@ -106,7 +106,8 @@ def candidateddcApi(request, atlas_diff_objects_id, mjdThreshold = None):
 
     data = {
             'object': model_to_dict(transient),
-            'lc': [model_to_dict(r) for r in recsExperiment],
+            # A duplicate still rules out a non-detection for its exposure.
+            'lc': [model_to_dict(r) for r in recsExperiment if r.dup != -1],
             'lcnondets': [model_to_dict(b) for b in blanksExperiment],
             'fp': forcedWithProperties,
             'sherlock_crossmatches': [model_to_dict(s) for s in sx],
